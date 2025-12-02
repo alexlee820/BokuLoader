@@ -1031,6 +1031,8 @@ BYTE * loaded_module_base_from_hash(DWORD hash)
     LDR_DATA_TABLE_ENTRY * this_module_entry  = first_module_entry;
     do 
     {
+        if(!this_module_entry->BaseDllName.Buffer){
+            
             this_module_entry = (LDR_DATA_TABLE_ENTRY *) this_module_entry->InLoadOrderLinks.Flink;
             continue;
         }
